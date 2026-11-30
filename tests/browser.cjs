@@ -209,7 +209,7 @@ async function verify() {
             ];
           }),
         ),
-        Array(5).fill(["rgb(255, 210, 63)", "3px", "rgb(255, 255, 255)"]),
+        Array(4).fill(["rgb(255, 210, 63)", "3px", "rgb(255, 255, 255)"]),
         "Project images sit in matching yellow outlines on white",
       );
       assert.equal(
@@ -377,14 +377,18 @@ async function verify() {
         await page.locator('.nav-links a[href="#about-me"]').count(),
         1,
       );
-      assert.equal(await page.locator(".project-card").count(), 6);
+      assert.equal(await page.locator(".project-card").count(), 5);
       assert.equal(
         await page
           .locator(
-            'a[href="cs-projects/chat-room.html"],a[href="cs-projects/js-calendar.html"],a[href="cs-projects/file-sharing.html"]',
+            'a[href="cs-projects/chat-room.html"],a[href="cs-projects/js-calendar.html"],a[href="cs-projects/file-sharing.html"],a[href="cs-projects/smart-guesser.html"]',
           )
           .count(),
         0,
+      );
+      assert.doesNotMatch(
+        await page.locator(".project-grid").innerText(),
+        /mastermind/i,
       );
       assert.equal(
         await page.locator(".project-card").first().locator("h3").innerText(),
@@ -734,7 +738,11 @@ async function verify() {
     });
     const plain = await noJS.newPage();
     await plain.goto(origin);
-    assert.equal(await plain.locator(".project-card:visible").count(), 6);
+    assert.equal(await plain.locator(".project-card:visible").count(), 5);
+    assert.equal(
+      await plain.locator('a[href="cs-projects/smart-guesser.html"]').count(),
+      0,
+    );
     await noJS.close();
     const reduced = await browser.newContext({ reducedMotion: "reduce" });
     const motion = await reduced.newPage();
@@ -761,7 +769,7 @@ async function verify() {
       "Accessibility violations: see test-results/accessibility.json",
     );
     console.log(
-      "PASS: responsive/landscape layouts, 8 pages, 6 projects with a featured Pulse card, 13px minimum text, keyboard controls, tap targets, active navigation, About/history, supplied résumé, links/images, no-JS, reduced motion, and automated WCAG A/AA checks.",
+      "PASS: responsive/landscape layouts, 8 pages, 5 projects with a featured Pulse card, 13px minimum text, keyboard controls, tap targets, active navigation, About/history, supplied résumé, links/images, no-JS, reduced motion, and automated WCAG A/AA checks.",
     );
   } finally {
     await browser.close();

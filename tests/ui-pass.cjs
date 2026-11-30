@@ -46,10 +46,10 @@ async function verify() {
     const home = await context.newPage();
     await home.goto(origin);
     const actions = await home.locator(".project-cta").allTextContents();
-    assert.equal(actions.length, 5);
+    assert.equal(actions.length, 4);
     assert.equal(
       actions.filter((text) => text.includes("View project")).length,
-      4,
+      3,
     );
     assert(actions.at(-1).includes("Read paper (PDF)"));
     for (const name of [
@@ -57,7 +57,6 @@ async function verify() {
       "NextMove View project",
       "Word Catcher View project",
       "Design work View project",
-      "Mastermind solver View project",
       "The Turing Test Read paper (PDF)",
     ]) {
       assert.equal(
